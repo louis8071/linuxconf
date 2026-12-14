@@ -1,0 +1,35 @@
+ExtendedStatus On
+<Location /server-status>
+  SetHandler server-status
+  AuthType basic
+  AuthName "Apache status"
+  AuthUserFile /etc/httpd/conf/usersdb1
+  <RequireAll>
+   Require valid-user
+   Require ip 127.0.0.1 192.168.25
+  </RequireAll>
+</Location>
+
+<Location /server-info>
+  SetHandler server-info
+  AuthType basic
+  AuthName "Apache Info"
+  AuthUserFile /etc/httpd/conf/usersdb1
+ <RequireAll>
+    Require valid-user
+    Require ip 127.0.0.1 192.168.25
+  </RequireAll>
+</Location>
+
+---------------------/etc/httpd/conf.d/awstats.conf------------------
+Alias /awstatsclasses "/usr/local/awstats/wwwroot/classes/"
+Alias /awstatscss "/usr/local/awstats/wwwroot/css/"
+Alias /awstatsicons "/usr/local/awstats/wwwroot/icon/"
+ScriptAlias /awstats/ "/usr/local/awstats/wwwroot/cgi-bin/"
+
+<Directory "/usr/local/awstats/wwwroot">
+    Options None
+    AllowOverride None
+    Require all granted
+</Directory>
+

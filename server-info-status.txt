@@ -1,4 +1,4 @@
-ExtendedStatus On
+tendedStatus On
 <Location /server-status>
   SetHandler server-status
   AuthType basic
@@ -34,5 +34,6 @@ ScriptAlias /awstats/ "/usr/local/awstats/wwwroot/cgi-bin/"
     Require all granted 123
         Require all granted 123
                 Require all granted 123
+       Require all granted 123
 </Directory>
 

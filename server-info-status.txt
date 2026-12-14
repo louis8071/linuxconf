@@ -32,6 +32,7 @@ ScriptAlias /awstats/ "/usr/local/awstats/wwwroot/cgi-bin/"
     AllowOverride None 123
     Require all granted 123
     Require all granted 123
-        Require all granted 123
+123
+       Require all granted 123
 </Directory>
 
